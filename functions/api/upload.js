@@ -71,8 +71,8 @@ ${coaListStr}
 
 Analyze the document carefully, extract the total, extract the tax (if any), categorize the expense/revenue correctly, and map the lines. For standard purchase invoices, debit the expense account (or equipment asset) and credit 'payables' (if unpaid invoice) or 'cash' (if paid receipt).`;
 
-      // Call Gemini API (using gemini-2.5-flash as the fast, high-performance visual standard)
-      const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${geminiKey}`;
+      // Call Gemini API (using gemini-3.0-flash-lite as requested)
+      const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.0-flash-lite:generateContent?key=${geminiKey}`;
       const response = await fetch(geminiUrl, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
