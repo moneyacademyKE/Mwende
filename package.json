@@ -1,0 +1,21 @@
+{
+  "name": "mwende-financials",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "pages:dev": "wrangler pages dev . --d1 DB=mwende-ledger --r2 DOCUMENTS=mwende-documents",
+    "test": "node --test src/accounting/engine.test.js"
+  },
+  "dependencies": {
+    "solid-js": "^1.9.3"
+  },
+  "devDependencies": {
+    "vite": "^5.4.11",
+    "vite-plugin-solid": "^2.11.0",
+    "vitest": "^2.1.5",
+    "wrangler": "^3.91.0"
+  }
+}

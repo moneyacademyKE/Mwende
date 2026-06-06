@@ -1,0 +1,21 @@
+# Learnings: Double-Entry Accounting Engine & Cloudflare Edge
+
+## 1. SQLite `last_insert_rowid()` Transaction Trap
+*   **The Trap**: When executing multiple insertions within a single database transaction (or D1 `.batch()`), calling `last_insert_rowid()` inside subsequent SQL lines defaults to the row ID of the *previous insert statement* on that connection. If you insert a transaction header and then multiple journal splits, the second journal split will attempt to use the first journal split's row ID as its transaction ID, causing a `FOREIGN KEY constraint failed` error.
+*   **The Solution**: Use a stable SQL subquery to resolve the parent ID within the batch:
+    ```sql
+    (SELECT id FROM transactions ORDER BY id DESC LIMIT 1)
+    ```
+    This remains constant and correct during the batch execution.
+
+## 2. Dynamic Retained Earnings in Ledger Aggregations
+*   **The Finding**: In client-side or edge-compiled ledgers, forcing a "closing the books" routine at the end of each year to zero out revenues/expenses into Retained Earnings is unnecessarily complex and stateful.
+*   **The Solution**: Treat the Ledger as an immutable history of events. Retained Earnings is calculated as a *projection* (pure function) over the ledger splits:
+    ```
+    Retained Earnings = Retained Earnings Account Balance + Cumulative Revenues - Cumulative Expenses
+    ```
+    This holds true mathematically for any date, enabling instantaneous multi-year comparative reports without writing year-end closing journals.
+
+## 3. SQLite Fixed-Decimal Precision
+*   **The Finding**: SQLite lacks a native fixed-precision decimal type (unlike Postgres' `NUMERIC`), leading to floating-point rounding errors (e.g. `0.1 + 0.2 = 0.30000000000000004`) when storing currency as floating-point numbers.
+*   **The Solution**: Represent all currency values in **cents (integers)**. A value of `$100.50` is stored as `10050`. Format the value in the UI using simple divisions (`amount / 100`). This completely de-complects mathematical precision from floating-point errors.
