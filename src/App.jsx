@@ -30,6 +30,7 @@ export default function App() {
   
   // Settings State (Saved LocalStorage)
   const [geminiApiKey, setGeminiApiKey] = createSignal(localStorage.getItem("GEMINI_API_KEY") || "");
+  const [geminiStatus, setGeminiStatus] = createSignal({ online: false, checking: true, reason: "" });
 
   // Manual Transaction Form State
   const [manualDate, setManualDate] = createSignal(new Date().toISOString().substring(0, 10));
@@ -123,11 +124,28 @@ export default function App() {
     }
   };
 
+  // Check if Gemini is online
+  const checkGeminiStatus = async () => {
+    setGeminiStatus({ online: false, checking: true, reason: "" });
+    try {
+      const res = await fetch("/api/gemini-check");
+      if (res.ok) {
+        const data = await res.json();
+        setGeminiStatus({ online: data.online, checking: false, reason: data.reason || "" });
+      } else {
+        setGeminiStatus({ online: false, checking: false, reason: `HTTP status ${res.status}` });
+      }
+    } catch (e) {
+      setGeminiStatus({ online: false, checking: false, reason: e.message });
+    }
+  };
+
   // Save API Key to localStorage
   const saveApiKey = (key) => {
     setGeminiApiKey(key);
     localStorage.setItem("GEMINI_API_KEY", key);
     alert("Gemini API Key saved.");
+    checkGeminiStatus();
   };
 
   // Trigger file upload and OCR extraction
@@ -288,6 +306,7 @@ export default function App() {
   // Run initial seed check on load
   onMount(() => {
     checkAndSeedDatabase();
+    checkGeminiStatus();
   });
 
   // Reload data when active year filters change
@@ -322,6 +341,19 @@ export default function App() {
         </div>
 
         <div class="settings-panel">
+          <div class="no-print" style="padding: 1rem; border-radius: 12px; background: rgba(255,255,255,0.02); border: 1px solid var(--border-glass); margin-bottom: 1rem; font-size: 0.8rem;">
+            <div style="font-weight: 600; color: var(--text-secondary); margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.5px;">Gemini Edge Link</div>
+            <Show when={geminiStatus().checking}>
+              <div style="color: var(--color-warning);">⚡ Checking Link...</div>
+            </Show>
+            <Show when={!geminiStatus().checking && geminiStatus().online}>
+              <div style="color: var(--color-success); font-weight: bold;">🟢 gemini-3.0-flash-lite</div>
+            </Show>
+            <Show when={!geminiStatus().checking && !geminiStatus().online}>
+              <div style="color: var(--text-secondary);" title={geminiStatus().reason}>🟡 Local Simulation Mode</div>
+            </Show>
+          </div>
+
           <button class="btn btn-secondary w-full" onClick={() => setShowSettings(!showSettings())}>
             ⚙️ Settings
           </button>
