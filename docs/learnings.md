@@ -19,3 +19,11 @@
 ## 3. SQLite Fixed-Decimal Precision
 *   **The Finding**: SQLite lacks a native fixed-precision decimal type (unlike Postgres' `NUMERIC`), leading to floating-point rounding errors (e.g. `0.1 + 0.2 = 0.30000000000000004`) when storing currency as floating-point numbers.
 *   **The Solution**: Represent all currency values in **cents (integers)**. A value of `$100.50` is stored as `10050`. Format the value in the UI using simple divisions (`amount / 100`). This completely de-complects mathematical precision from floating-point errors.
+
+## 4. Warm Swiss Editorial Design & Math Compliance Integration
+*   **The Finding**: Financial experts require a calm, structured, high-contrast workspace that feels like a physical printed book (warm off-white paper, EB Garamond serif titles, crisp grid lines). Standard SaaS dark modes or flashy glassmorphism dashboards create visual clutter and digital fatigue.
+*   **The Solution**:
+    - Build a cohesive visual rhythm using pure CSS variables (`--bg-app: #FAF9F5`, `--border-hairline: rgba(47, 47, 47, 0.18)`).
+    - Avoid mixing unsupported Tailwind utilities. Instead, declare light-themed layout grids and flex classes in the base CSS.
+    - Implement a central "Math Compliance Certificate" that details verification equations ($\text{Assets} = \text{Liabilities} + \text{Equity}$) down to the cent, instantly assuring the expert that the ledger is 100% compliant.
+

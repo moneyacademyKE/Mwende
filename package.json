@@ -6,7 +6,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "pages:dev": "bun run build && wrangler pages dev dist --d1 DB=mwende-ledger --r2 DOCUMENTS=mwende-documents",
+    "pages:dev": "bun run build && wrangler pages dev dist --d1 DB=local-db --r2 DOCUMENTS=mwende-documents",
     "test": "node --test src/accounting/engine.test.js"
   },
   "dependencies": {

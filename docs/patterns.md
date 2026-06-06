@@ -60,4 +60,31 @@ To achieve publication-quality PDF printouts (like KPMG illustrative guidelines)
     page-break-inside: avoid !important;
   }
 }
+
+## 4. Mathematical Compliance Verification Pattern
+This pattern compiles and presents mathematical validations of double-entry ledger data down to the cent in client-side applications.
+
+```javascript
+// Verification 1: Balance Sheet Assets = Liabilities + Equity
+const totalAssets = financials()?.balanceSheet?.totalAssets || 0;
+const totalLiabilities = financials()?.balanceSheet?.totalLiabilities || 0;
+const totalEquity = financials()?.balanceSheet?.equity.reduce((sum, e) => sum + e.balance, 0) || 0;
+const isBalanceSheetEqual = totalAssets === (totalLiabilities + totalEquity);
+
+// Verification 2: Cash Flow Statement Reconciliation
+// Ending Cash = Starting Cash + Net Cash Change
+const reconciliationError = financials()?.cashFlow?.reconciliationError || 0;
+const isCashFlowReconciled = reconciliationError === 0;
+
+// Rendering in JSX
+<div class="compliance-certificate" classList={{ invalid: !isBalanceSheetEqual || !isCashFlowReconciled }}>
+  <div class="compliance-header">
+    <span class="compliance-title">
+      {(!isBalanceSheetEqual || !isCashFlowReconciled) ? "Warning" : "Compliant"}
+    </span>
+  </div>
+  <div class="compliance-math">
+    {isBalanceSheetEqual ? "MATCHED" : "UNBALANCED"}
+  </div>
+</div>
 ```
