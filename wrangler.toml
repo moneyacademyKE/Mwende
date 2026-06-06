@@ -5,8 +5,8 @@ pages_build_output_dir = "dist"
 [[d1_databases]]
 binding = "DB"
 database_name = "mwende-ledger"
-database_id = "local-db"
+database_id = "9c5d8c65-011f-46d6-8f46-b22d9bbeb1f2"
 
-[[r2_buckets]]
-binding = "DOCUMENTS"
-bucket_name = "mwende-documents"
+# [[r2_buckets]]
+# binding = "DOCUMENTS"
+# bucket_name = "mwende-documents"

@@ -17,13 +17,20 @@ export async function onRequestPost(context) {
     const mimeType = file.type || "application/octet-stream";
     const fileBytes = await file.arrayBuffer();
 
-    // 1. Save file to R2 bucket
-    const fileKey = `${Date.now()}_${fileName.replace(/\s+/g, "_")}`;
-    await env.DOCUMENTS.put(fileKey, fileBytes, {
-      httpMetadata: { contentType: mimeType }
-    });
-
-    const fileUrl = `/api/documents/${fileKey}`;
+    // 1. Save file to R2 bucket if configured, otherwise fallback to inline base64 data URL
+    let fileUrl = null;
+    if (env.DOCUMENTS) {
+      const fileKey = `${Date.now()}_${fileName.replace(/\s+/g, "_")}`;
+      await env.DOCUMENTS.put(fileKey, fileBytes, {
+        httpMetadata: { contentType: mimeType }
+      });
+      fileUrl = `/api/documents/${fileKey}`;
+    } else {
+      const base64Data = btoa(
+        new Uint8Array(fileBytes).reduce((data, byte) => data + String.fromCharCode(byte), "")
+      );
+      fileUrl = `data:${mimeType};base64,${base64Data}`;
+    }
 
     // 2. Fetch active Chart of Accounts from D1 to pass to Gemini
     const { results: accounts } = await env.DB.prepare(

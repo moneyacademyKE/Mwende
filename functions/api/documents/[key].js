@@ -8,6 +8,10 @@ export async function onRequestGet(context) {
     return new Response("Missing file key.", { status: 400 });
   }
 
+  if (!env.DOCUMENTS) {
+    return new Response("R2 storage not configured.", { status: 501 });
+  }
+
   try {
     const object = await env.DOCUMENTS.get(key);
     if (!object) {
