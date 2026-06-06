@@ -316,6 +316,17 @@ export default function App() {
 
   return (
     <div class="app-container">
+      {/* ==================== MOBILE TOP HEADER ==================== */}
+      <header class="mobile-top-header no-print">
+        <div class="logo-section" style="margin-bottom: 0;">
+          <div class="logo-icon">M</div>
+          <div class="logo-text">Mwende Financials</div>
+        </div>
+        <button class="btn btn-secondary btn-sm" onClick={() => setShowSettings(!showSettings())}>
+          ⚙️ Settings
+        </button>
+      </header>
+
       {/* ==================== SIDEBAR ==================== */}
       <aside class="sidebar no-print">
         <div>
@@ -589,7 +600,7 @@ export default function App() {
 
         {/* ==================== TAB CONTENT: INGESTION ==================== */}
         <Show when={activeTab() === "ingestion"}>
-          <div style="display: grid; grid-template-columns: 350px 1fr; gap: 2rem;" class="no-print">
+          <div class="ingestion-grid no-print">
             
             {/* Sidebar Documents Picker */}
             <div class="glass-card" style="margin-bottom: 0;">
@@ -766,7 +777,7 @@ export default function App() {
                 <div style="display: flex; flex-direction: column; gap: 0.75rem;">
                   <For each={manualLines()}>
                     {(line, index) => (
-                      <div style="display: flex; gap: 1rem; align-items: center;">
+                      <div class="split-row">
                         <select 
                           style="flex-grow: 2;"
                           value={line.account_id}
@@ -890,85 +901,87 @@ export default function App() {
               For the year ended 31 December (values in cents represented as dollars)
             </div>
             
-            <table class="kpmg-table">
-              <thead>
-                <tr class="table-header-group">
-                  <th class="col-desc">Particulars</th>
-                  <th class="col-note">Note</th>
-                  <th class="col-val">{filterYear()}</th>
-                  <th class="col-val">{Number(filterYear()) - 1}</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td class="col-desc"><strong>Revenue from contracts with customers</strong></td>
-                  <td class="col-note">5</td>
-                  <td class="col-val">{formatCurrency(financials()?.incomeStatement?.revenue)}</td>
-                  <td class="col-val">{formatCurrency(filterYear() === "2025" ? 4500000 : 0)}</td>
-                </tr>
-                <tr>
-                  <td class="col-desc">Cost of sales</td>
-                  <td class="col-note"></td>
-                  <td class="col-val">({formatCurrency(financials()?.incomeStatement?.costOfSales)})</td>
-                  <td class="col-val">($0.00)</td>
-                </tr>
-                
-                <tr class="subtotal">
-                  <td class="col-desc"><strong>Gross Profit</strong></td>
-                  <td class="col-note"></td>
-                  <td class="col-val">{formatCurrency(financials()?.incomeStatement?.grossProfit)}</td>
-                  <td class="col-val">{formatCurrency(filterYear() === "2025" ? 4500000 : 0)}</td>
-                </tr>
-                
-                <tr>
-                  <td class="col-desc">Other income</td>
-                  <td class="col-note"></td>
-                  <td class="col-val">{formatCurrency(financials()?.incomeStatement?.otherIncome)}</td>
-                  <td class="col-val">$0.00</td>
-                </tr>
-                <tr>
-                  <td class="col-desc">Administrative &amp; operating expenses</td>
-                  <td class="col-note"></td>
-                  <td class="col-val">({formatCurrency(financials()?.incomeStatement?.operatingExpenses)})</td>
-                  <td class="col-val">({formatCurrency(filterYear() === "2025" ? 2000000 : 0)})</td>
-                </tr>
-                
-                <tr class="subtotal">
-                  <td class="col-desc"><strong>Operating Profit</strong></td>
-                  <td class="col-note"></td>
-                  <td class="col-val">{formatCurrency(financials()?.incomeStatement?.operatingProfit)}</td>
-                  <td class="col-val">{formatCurrency(filterYear() === "2025" ? 2500000 : 0)}</td>
-                </tr>
-                
-                <tr>
-                  <td class="col-desc">Finance costs</td>
-                  <td class="col-note"></td>
-                  <td class="col-val">({formatCurrency(financials()?.incomeStatement?.financeCosts)})</td>
-                  <td class="col-val">($0.00)</td>
-                </tr>
-                
-                <tr class="subtotal">
-                  <td class="col-desc"><strong>Profit Before Tax</strong></td>
-                  <td class="col-note"></td>
-                  <td class="col-val">{formatCurrency(financials()?.incomeStatement?.profitBeforeTax)}</td>
-                  <td class="col-val">{formatCurrency(filterYear() === "2025" ? 2500000 : 0)}</td>
-                </tr>
-                
-                <tr>
-                  <td class="col-desc">Income tax expense</td>
-                  <td class="col-note"></td>
-                  <td class="col-val">({formatCurrency(financials()?.incomeStatement?.taxExpense)})</td>
-                  <td class="col-val">({formatCurrency(filterYear() === "2025" ? 500000 : 0)})</td>
-                </tr>
-                
-                <tr class="total">
-                  <td class="col-desc"><strong>Net Profit for the Period</strong></td>
-                  <td class="col-note"></td>
-                  <td class="col-val">{formatCurrency(financials()?.incomeStatement?.netProfit)}</td>
-                  <td class="col-val">{formatCurrency(filterYear() === "2025" ? 2000000 : 0)}</td>
-                </tr>
-              </tbody>
-            </table>
+            <div class="kpmg-table-wrapper">
+              <table class="kpmg-table">
+                <thead>
+                  <tr class="table-header-group">
+                    <th class="col-desc">Particulars</th>
+                    <th class="col-note">Note</th>
+                    <th class="col-val">{filterYear()}</th>
+                    <th class="col-val">{Number(filterYear()) - 1}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="col-desc"><strong>Revenue from contracts with customers</strong></td>
+                    <td class="col-note">5</td>
+                    <td class="col-val">{formatCurrency(financials()?.incomeStatement?.revenue)}</td>
+                    <td class="col-val">{formatCurrency(filterYear() === "2025" ? 4500000 : 0)}</td>
+                  </tr>
+                  <tr>
+                    <td class="col-desc">Cost of sales</td>
+                    <td class="col-note"></td>
+                    <td class="col-val">({formatCurrency(financials()?.incomeStatement?.costOfSales)})</td>
+                    <td class="col-val">($0.00)</td>
+                  </tr>
+                  
+                  <tr class="subtotal">
+                    <td class="col-desc"><strong>Gross Profit</strong></td>
+                    <td class="col-note"></td>
+                    <td class="col-val">{formatCurrency(financials()?.incomeStatement?.grossProfit)}</td>
+                    <td class="col-val">{formatCurrency(filterYear() === "2025" ? 4500000 : 0)}</td>
+                  </tr>
+                  
+                  <tr>
+                    <td class="col-desc">Other income</td>
+                    <td class="col-note"></td>
+                    <td class="col-val">{formatCurrency(financials()?.incomeStatement?.otherIncome)}</td>
+                    <td class="col-val">$0.00</td>
+                  </tr>
+                  <tr>
+                    <td class="col-desc">Administrative &amp; operating expenses</td>
+                    <td class="col-note"></td>
+                    <td class="col-val">({formatCurrency(financials()?.incomeStatement?.operatingExpenses)})</td>
+                    <td class="col-val">({formatCurrency(filterYear() === "2025" ? 2000000 : 0)})</td>
+                  </tr>
+                  
+                  <tr class="subtotal">
+                    <td class="col-desc"><strong>Operating Profit</strong></td>
+                    <td class="col-note"></td>
+                    <td class="col-val">{formatCurrency(financials()?.incomeStatement?.operatingProfit)}</td>
+                    <td class="col-val">{formatCurrency(filterYear() === "2025" ? 2500000 : 0)}</td>
+                  </tr>
+                  
+                  <tr>
+                    <td class="col-desc">Finance costs</td>
+                    <td class="col-note"></td>
+                    <td class="col-val">({formatCurrency(financials()?.incomeStatement?.financeCosts)})</td>
+                    <td class="col-val">($0.00)</td>
+                  </tr>
+                  
+                  <tr class="subtotal">
+                    <td class="col-desc"><strong>Profit Before Tax</strong></td>
+                    <td class="col-note"></td>
+                    <td class="col-val">{formatCurrency(financials()?.incomeStatement?.profitBeforeTax)}</td>
+                    <td class="col-val">{formatCurrency(filterYear() === "2025" ? 2500000 : 0)}</td>
+                  </tr>
+                  
+                  <tr>
+                    <td class="col-desc">Income tax expense</td>
+                    <td class="col-note"></td>
+                    <td class="col-val">({formatCurrency(financials()?.incomeStatement?.taxExpense)})</td>
+                    <td class="col-val">({formatCurrency(filterYear() === "2025" ? 500000 : 0)})</td>
+                  </tr>
+                  
+                  <tr class="total">
+                    <td class="col-desc"><strong>Net Profit for the Period</strong></td>
+                    <td class="col-note"></td>
+                    <td class="col-val">{formatCurrency(financials()?.incomeStatement?.netProfit)}</td>
+                    <td class="col-val">{formatCurrency(filterYear() === "2025" ? 2000000 : 0)}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
 
             <div class="page-break"></div>
 
@@ -978,114 +991,116 @@ export default function App() {
               As at 31 December (values in cents represented as dollars)
             </div>
             
-            <table class="kpmg-table">
-              <thead>
-                <tr class="table-header-group">
-                  <th class="col-desc">Assets</th>
-                  <th class="col-note">Note</th>
-                  <th class="col-val">{filterYear()}</th>
-                  <th class="col-val">{Number(filterYear()) - 1}</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr class="table-header-group">
-                  <td colspan="4"><strong>Non-current Assets</strong></td>
-                </tr>
-                <tr>
-                  <td class="col-desc indent-1">Property, plant and equipment</td>
-                  <td class="col-note">9</td>
-                  <td class="col-val">{formatCurrency(financials()?.balanceSheet?.assets.find(a => a.id === "equipment")?.balance)}</td>
-                  <td class="col-val">$0.00</td>
-                </tr>
-                
-                <tr class="table-header-group">
-                  <td colspan="4"><strong>Current Assets</strong></td>
-                </tr>
-                <tr>
-                  <td class="col-desc indent-1">Inventories</td>
-                  <td class="col-note">8</td>
-                  <td class="col-val">{formatCurrency(financials()?.balanceSheet?.assets.find(a => a.id === "inventories")?.balance)}</td>
-                  <td class="col-val">$0.00</td>
-                </tr>
-                <tr>
-                  <td class="col-desc indent-1">Trade and other receivables</td>
-                  <td class="col-note">7</td>
-                  <td class="col-val">{formatCurrency(financials()?.balanceSheet?.assets.find(a => a.id === "receivables")?.balance)}</td>
-                  <td class="col-val">{formatCurrency(filterYear() === "2025" ? 1000000 : 0)}</td>
-                </tr>
-                <tr>
-                  <td class="col-desc indent-1">Cash and cash equivalents</td>
-                  <td class="col-note">6</td>
-                  <td class="col-val">{formatCurrency(financials()?.balanceSheet?.assets.find(a => a.id === "cash")?.balance)}</td>
-                  <td class="col-val">{formatCurrency(filterYear() === "2025" ? 3100000 : 0)}</td>
-                </tr>
-                
-                <tr class="total">
-                  <td class="col-desc"><strong>Total Assets</strong></td>
-                  <td class="col-note"></td>
-                  <td class="col-val">{formatCurrency(financials()?.balanceSheet?.totalAssets)}</td>
-                  <td class="col-val">{formatCurrency(filterYear() === "2025" ? 4100000 : 0)}</td>
-                </tr>
-                
-                <tr class="table-header-group">
-                  <th colspan="4" style="border: none; padding-top: 1.5rem; text-align: left;">Equity and Liabilities</th>
-                </tr>
-                <tr class="table-header-group">
-                  <td colspan="4"><strong>Equity</strong></td>
-                </tr>
-                <tr>
-                  <td class="col-desc indent-1">Share capital</td>
-                  <td class="col-note">12</td>
-                  <td class="col-val">{formatCurrency(financials()?.balanceSheet?.equity.find(e => e.id === "share_capital")?.balance)}</td>
-                  <td class="col-val">{formatCurrency(5000000)}</td>
-                </tr>
-                <tr>
-                  <td class="col-desc indent-1">Retained earnings</td>
-                  <td class="col-note"></td>
-                  <td class="col-val">{formatCurrency(financials()?.balanceSheet?.equity.find(e => e.id === "retained_earnings")?.balance)}</td>
-                  <td class="col-val">{formatCurrency(filterYear() === "2025" ? 2000000 : 0)}</td>
-                </tr>
-                <tr class="subtotal">
-                  <td class="col-desc indent-1"><strong>Total Equity</strong></td>
-                  <td class="col-note"></td>
-                  <td class="col-val">{formatCurrency(financials()?.balanceSheet?.equity.reduce((sum, e) => sum + e.balance, 0))}</td>
-                  <td class="col-val">{formatCurrency(filterYear() === "2025" ? 7000000 : 5000000)}</td>
-                </tr>
-                
-                <tr class="table-header-group">
-                  <td colspan="4"><strong>Non-current Liabilities</strong></td>
-                </tr>
-                <tr>
-                  <td class="col-desc indent-1">Loans and borrowings</td>
-                  <td class="col-note">11</td>
-                  <td class="col-val">{formatCurrency(financials()?.balanceSheet?.liabilities.find(l => l.id === "loans")?.balance)}</td>
-                  <td class="col-val">$0.00</td>
-                </tr>
-                
-                <tr class="table-header-group">
-                  <td colspan="4"><strong>Current Liabilities</strong></td>
-                </tr>
-                <tr>
-                  <td class="col-desc indent-1">Trade and other payables</td>
-                  <td class="col-note">10</td>
-                  <td class="col-val">{formatCurrency(financials()?.balanceSheet?.liabilities.find(l => l.id === "payables")?.balance)}</td>
-                  <td class="col-val">$0.00</td>
-                </tr>
-                <tr>
-                  <td class="col-desc indent-1">Current tax liabilities</td>
-                  <td class="col-note"></td>
-                  <td class="col-val">{formatCurrency(financials()?.balanceSheet?.liabilities.find(l => l.id === "tax_payable")?.balance)}</td>
-                  <td class="col-val">{formatCurrency(filterYear() === "2025" ? 500000 : 0)}</td>
-                </tr>
-                
-                <tr class="total">
-                  <td class="col-desc"><strong>Total Equity and Liabilities</strong></td>
-                  <td class="col-note"></td>
-                  <td class="col-val">{formatCurrency(financials()?.balanceSheet?.totalLiabilities + financials()?.balanceSheet?.equity.reduce((sum, e) => sum + e.balance, 0))}</td>
-                  <td class="col-val">{formatCurrency(filterYear() === "2025" ? 7500000 : 5500000)}</td>
-                </tr>
-              </tbody>
-            </table>
+            <div class="kpmg-table-wrapper">
+              <table class="kpmg-table">
+                <thead>
+                  <tr class="table-header-group">
+                    <th class="col-desc">Assets</th>
+                    <th class="col-note">Note</th>
+                    <th class="col-val">{filterYear()}</th>
+                    <th class="col-val">{Number(filterYear()) - 1}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="table-header-group">
+                    <td colspan="4"><strong>Non-current Assets</strong></td>
+                  </tr>
+                  <tr>
+                    <td class="col-desc indent-1">Property, plant and equipment</td>
+                    <td class="col-note">9</td>
+                    <td class="col-val">{formatCurrency(financials()?.balanceSheet?.assets.find(a => a.id === "equipment")?.balance)}</td>
+                    <td class="col-val">$0.00</td>
+                  </tr>
+                  
+                  <tr class="table-header-group">
+                    <td colspan="4"><strong>Current Assets</strong></td>
+                  </tr>
+                  <tr>
+                    <td class="col-desc indent-1">Inventories</td>
+                    <td class="col-note">8</td>
+                    <td class="col-val">{formatCurrency(financials()?.balanceSheet?.assets.find(a => a.id === "inventories")?.balance)}</td>
+                    <td class="col-val">$0.00</td>
+                  </tr>
+                  <tr>
+                    <td class="col-desc indent-1">Trade and other receivables</td>
+                    <td class="col-note">7</td>
+                    <td class="col-val">{formatCurrency(financials()?.balanceSheet?.assets.find(a => a.id === "receivables")?.balance)}</td>
+                    <td class="col-val">{formatCurrency(filterYear() === "2025" ? 1000000 : 0)}</td>
+                  </tr>
+                  <tr>
+                    <td class="col-desc indent-1">Cash and cash equivalents</td>
+                    <td class="col-note">6</td>
+                    <td class="col-val">{formatCurrency(financials()?.balanceSheet?.assets.find(a => a.id === "cash")?.balance)}</td>
+                    <td class="col-val">{formatCurrency(filterYear() === "2025" ? 3100000 : 0)}</td>
+                  </tr>
+                  
+                  <tr class="total">
+                    <td class="col-desc"><strong>Total Assets</strong></td>
+                    <td class="col-note"></td>
+                    <td class="col-val">{formatCurrency(financials()?.balanceSheet?.totalAssets)}</td>
+                    <td class="col-val">{formatCurrency(filterYear() === "2025" ? 4100000 : 0)}</td>
+                  </tr>
+                  
+                  <tr class="table-header-group">
+                    <th colspan="4" style="border: none; padding-top: 1.5rem; text-align: left;">Equity and Liabilities</th>
+                  </tr>
+                  <tr class="table-header-group">
+                    <td colspan="4"><strong>Equity</strong></td>
+                  </tr>
+                  <tr>
+                    <td class="col-desc indent-1">Share capital</td>
+                    <td class="col-note">12</td>
+                    <td class="col-val">{formatCurrency(financials()?.balanceSheet?.equity.find(e => e.id === "share_capital")?.balance)}</td>
+                    <td class="col-val">{formatCurrency(5000000)}</td>
+                  </tr>
+                  <tr>
+                    <td class="col-desc indent-1">Retained earnings</td>
+                    <td class="col-note"></td>
+                    <td class="col-val">{formatCurrency(financials()?.balanceSheet?.equity.find(e => e.id === "retained_earnings")?.balance)}</td>
+                    <td class="col-val">{formatCurrency(filterYear() === "2025" ? 2000000 : 0)}</td>
+                  </tr>
+                  <tr class="subtotal">
+                    <td class="col-desc indent-1"><strong>Total Equity</strong></td>
+                    <td class="col-note"></td>
+                    <td class="col-val">{formatCurrency(financials()?.balanceSheet?.equity.reduce((sum, e) => sum + e.balance, 0))}</td>
+                    <td class="col-val">{formatCurrency(filterYear() === "2025" ? 7000000 : 5000000)}</td>
+                  </tr>
+                  
+                  <tr class="table-header-group">
+                    <td colspan="4"><strong>Non-current Liabilities</strong></td>
+                  </tr>
+                  <tr>
+                    <td class="col-desc indent-1">Loans and borrowings</td>
+                    <td class="col-note">11</td>
+                    <td class="col-val">{formatCurrency(financials()?.balanceSheet?.liabilities.find(l => l.id === "loans")?.balance)}</td>
+                    <td class="col-val">$0.00</td>
+                  </tr>
+                  
+                  <tr class="table-header-group">
+                    <td colspan="4"><strong>Current Liabilities</strong></td>
+                  </tr>
+                  <tr>
+                    <td class="col-desc indent-1">Trade and other payables</td>
+                    <td class="col-note">10</td>
+                    <td class="col-val">{formatCurrency(financials()?.balanceSheet?.liabilities.find(l => l.id === "payables")?.balance)}</td>
+                    <td class="col-val">$0.00</td>
+                  </tr>
+                  <tr>
+                    <td class="col-desc indent-1">Current tax liabilities</td>
+                    <td class="col-note"></td>
+                    <td class="col-val">{formatCurrency(financials()?.balanceSheet?.liabilities.find(l => l.id === "tax_payable")?.balance)}</td>
+                    <td class="col-val">{formatCurrency(filterYear() === "2025" ? 500000 : 0)}</td>
+                  </tr>
+                  
+                  <tr class="total">
+                    <td class="col-desc"><strong>Total Equity and Liabilities</strong></td>
+                    <td class="col-note"></td>
+                    <td class="col-val">{formatCurrency(financials()?.balanceSheet?.totalLiabilities + financials()?.balanceSheet?.equity.reduce((sum, e) => sum + e.balance, 0))}</td>
+                    <td class="col-val">{formatCurrency(filterYear() === "2025" ? 7500000 : 5500000)}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
 
             <div class="page-break"></div>
 
@@ -1095,56 +1110,58 @@ export default function App() {
               For the year ended 31 December (values in cents represented as dollars)
             </div>
             
-            <table class="kpmg-table">
-              <thead>
-                <tr class="table-header-group">
-                  <th class="col-desc">Particulars</th>
-                  <th class="col-val">Share Capital</th>
-                  <th class="col-val">Retained Earnings</th>
-                  <th class="col-val">Total Equity</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td class="col-desc"><strong>Balance at 1 January {filterYear()}</strong></td>
-                  <td class="col-val">{formatCurrency(financials()?.changesInEquity?.shareCapital?.start)}</td>
-                  <td class="col-val">{formatCurrency(financials()?.changesInEquity?.retainedEarnings?.start)}</td>
-                  <td class="col-val">{formatCurrency(financials()?.changesInEquity?.total?.start)}</td>
-                </tr>
-                
-                <tr>
-                  <td class="col-desc">Net profit for the year</td>
-                  <td class="col-val">$0.00</td>
-                  <td class="col-val">{formatCurrency(financials()?.changesInEquity?.retainedEarnings?.profit)}</td>
-                  <td class="col-val">{formatCurrency(financials()?.changesInEquity?.retainedEarnings?.profit)}</td>
-                </tr>
-                <tr>
-                  <td class="col-desc">Share capital issued</td>
-                  <td class="col-val">{formatCurrency(financials()?.changesInEquity?.shareCapital?.changes)}</td>
-                  <td class="col-val">$0.00</td>
-                  <td class="col-val">{formatCurrency(financials()?.changesInEquity?.shareCapital?.changes)}</td>
-                </tr>
-                <tr>
-                  <td class="col-desc">Dividends paid to shareholders</td>
-                  <td class="col-val">$0.00</td>
-                  <td class="col-val">
-                    {financials()?.changesInEquity?.retainedEarnings?.dividends !== 0 ? 
-                     `(${formatCurrency(Math.abs(financials()?.changesInEquity?.retainedEarnings?.dividends))})` : "$0.00"}
-                  </td>
-                  <td class="col-val">
-                    {financials()?.changesInEquity?.total?.changes - financials()?.changesInEquity?.shareCapital?.changes - financials()?.changesInEquity?.retainedEarnings?.profit !== 0 ? 
-                     `(${formatCurrency(Math.abs(financials()?.changesInEquity?.total?.changes - financials()?.changesInEquity?.shareCapital?.changes - financials()?.changesInEquity?.retainedEarnings?.profit))})` : "$0.00"}
-                  </td>
-                </tr>
-                
-                <tr class="total">
-                  <td class="col-desc"><strong>Balance at 31 December {filterYear()}</strong></td>
-                  <td class="col-val">{formatCurrency(financials()?.changesInEquity?.shareCapital?.end)}</td>
-                  <td class="col-val">{formatCurrency(financials()?.changesInEquity?.retainedEarnings?.end)}</td>
-                  <td class="col-val">{formatCurrency(financials()?.changesInEquity?.total?.end)}</td>
-                </tr>
-              </tbody>
-            </table>
+            <div class="kpmg-table-wrapper">
+              <table class="kpmg-table">
+                <thead>
+                  <tr class="table-header-group">
+                    <th class="col-desc">Particulars</th>
+                    <th class="col-val">Share Capital</th>
+                    <th class="col-val">Retained Earnings</th>
+                    <th class="col-val">Total Equity</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="col-desc"><strong>Balance at 1 January {filterYear()}</strong></td>
+                    <td class="col-val">{formatCurrency(financials()?.changesInEquity?.shareCapital?.start)}</td>
+                    <td class="col-val">{formatCurrency(financials()?.changesInEquity?.retainedEarnings?.start)}</td>
+                    <td class="col-val">{formatCurrency(financials()?.changesInEquity?.total?.start)}</td>
+                  </tr>
+                  
+                  <tr>
+                    <td class="col-desc">Net profit for the year</td>
+                    <td class="col-val">$0.00</td>
+                    <td class="col-val">{formatCurrency(financials()?.changesInEquity?.retainedEarnings?.profit)}</td>
+                    <td class="col-val">{formatCurrency(financials()?.changesInEquity?.retainedEarnings?.profit)}</td>
+                  </tr>
+                  <tr>
+                    <td class="col-desc">Share capital issued</td>
+                    <td class="col-val">{formatCurrency(financials()?.changesInEquity?.shareCapital?.changes)}</td>
+                    <td class="col-val">$0.00</td>
+                    <td class="col-val">{formatCurrency(financials()?.changesInEquity?.shareCapital?.changes)}</td>
+                  </tr>
+                  <tr>
+                    <td class="col-desc">Dividends paid to shareholders</td>
+                    <td class="col-val">$0.00</td>
+                    <td class="col-val">
+                      {financials()?.changesInEquity?.retainedEarnings?.dividends !== 0 ? 
+                       `(${formatCurrency(Math.abs(financials()?.changesInEquity?.retainedEarnings?.dividends))})` : "$0.00"}
+                    </td>
+                    <td class="col-val">
+                      {financials()?.changesInEquity?.total?.changes - financials()?.changesInEquity?.shareCapital?.changes - financials()?.changesInEquity?.retainedEarnings?.profit !== 0 ? 
+                       `(${formatCurrency(Math.abs(financials()?.changesInEquity?.total?.changes - financials()?.changesInEquity?.shareCapital?.changes - financials()?.changesInEquity?.retainedEarnings?.profit))})` : "$0.00"}
+                    </td>
+                  </tr>
+                  
+                  <tr class="total">
+                    <td class="col-desc"><strong>Balance at 31 December {filterYear()}</strong></td>
+                    <td class="col-val">{formatCurrency(financials()?.changesInEquity?.shareCapital?.end)}</td>
+                    <td class="col-val">{formatCurrency(financials()?.changesInEquity?.retainedEarnings?.end)}</td>
+                    <td class="col-val">{formatCurrency(financials()?.changesInEquity?.total?.end)}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
 
             <div class="page-break"></div>
 
@@ -1154,128 +1171,130 @@ export default function App() {
               For the year ended 31 December (values in cents represented as dollars)
             </div>
             
-            <table class="kpmg-table">
-              <thead>
-                <tr class="table-header-group">
-                  <th class="col-desc">Cash Flow Activities</th>
-                  <th class="col-note">Note</th>
-                  <th class="col-val">{filterYear()}</th>
-                  <th class="col-val">{Number(filterYear()) - 1}</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr class="table-header-group">
-                  <td colspan="4"><strong>Operating Activities</strong></td>
-                </tr>
-                <tr>
-                  <td class="col-desc indent-1">Net profit before taxation</td>
-                  <td class="col-note"></td>
-                  <td class="col-val">{formatCurrency(financials()?.cashFlow?.netProfit)}</td>
-                  <td class="col-val">{formatCurrency(filterYear() === "2025" ? 2000000 : 0)}</td>
-                </tr>
-                <tr>
-                  <td class="col-desc indent-1">Adjustments for: Depreciation &amp; Amortization</td>
-                  <td class="col-note">9</td>
-                  <td class="col-val">{formatCurrency(financials()?.cashFlow?.depreciation)}</td>
-                  <td class="col-val">$0.00</td>
-                </tr>
-                <tr>
-                  <td class="col-desc indent-1">Change in trade and other receivables</td>
-                  <td class="col-note"></td>
-                  <td class="col-val">
-                    {financials()?.cashFlow?.changeInReceivables > 0 ? 
-                     `(${formatCurrency(financials()?.cashFlow?.changeInReceivables)})` : 
-                     formatCurrency(Math.abs(financials()?.cashFlow?.changeInReceivables))}
-                  </td>
-                  <td class="col-val">{formatCurrency(filterYear() === "2025" ? -1000000 : 0)}</td>
-                </tr>
-                <tr>
-                  <td class="col-desc indent-1">Change in trade and other payables</td>
-                  <td class="col-note"></td>
-                  <td class="col-val">{formatCurrency(financials()?.cashFlow?.changeInPayables)}</td>
-                  <td class="col-val">$0.00</td>
-                </tr>
-                <tr>
-                  <td class="col-desc indent-1">Change in tax payables</td>
-                  <td class="col-note"></td>
-                  <td class="col-val">{formatCurrency(financials()?.cashFlow?.changeInTaxPayable)}</td>
-                  <td class="col-val">{formatCurrency(filterYear() === "2025" ? 500000 : 0)}</td>
-                </tr>
-                
-                <tr class="subtotal">
-                  <td class="col-desc"><strong>Net Cash from Operating Activities</strong></td>
-                  <td class="col-note"></td>
-                  <td class="col-val">{formatCurrency(financials()?.cashFlow?.operatingCashFlow)}</td>
-                  <td class="col-val">{formatCurrency(filterYear() === "2025" ? 1500000 : 0)}</td>
-                </tr>
-                
-                <tr class="table-header-group">
-                  <td colspan="4"><strong>Investing Activities</strong></td>
-                </tr>
-                <tr>
-                  <td class="col-desc indent-1">Acquisition of Property, plant &amp; equipment</td>
-                  <td class="col-note">9</td>
-                  <td class="col-val">({formatCurrency(financials()?.cashFlow?.purchaseOfPPE)})</td>
-                  <td class="col-val">$0.00</td>
-                </tr>
-                <tr class="subtotal">
-                  <td class="col-desc"><strong>Net Cash used in Investing Activities</strong></td>
-                  <td class="col-note"></td>
-                  <td class="col-val">{formatCurrency(financials()?.cashFlow?.investingCashFlow)}</td>
-                  <td class="col-val">$0.00</td>
-                </tr>
-                
-                <tr class="table-header-group">
-                  <td colspan="4"><strong>Financing Activities</strong></td>
-                </tr>
-                <tr>
-                  <td class="col-desc indent-1">Proceeds from Share Capital issue</td>
-                  <td class="col-note">12</td>
-                  <td class="col-val">{formatCurrency(financials()?.cashFlow?.proceedsFromCapital)}</td>
-                  <td class="col-val">{formatCurrency(5000000)}</td>
-                </tr>
-                <tr>
-                  <td class="col-desc indent-1">Net Proceeds from loans</td>
-                  <td class="col-note">11</td>
-                  <td class="col-val">{formatCurrency(financials()?.cashFlow?.proceedsFromLoans)}</td>
-                  <td class="col-val">$0.00</td>
-                </tr>
-                <tr>
-                  <td class="col-desc indent-1">Dividends paid to shareholders</td>
-                  <td class="col-note"></td>
-                  <td class="col-val">
-                    {financials()?.cashFlow?.dividendsPaid !== 0 ? 
-                     `(${formatCurrency(Math.abs(financials()?.cashFlow?.dividendsPaid))})` : "$0.00"}
-                  </td>
-                  <td class="col-val">$0.00</td>
-                </tr>
-                <tr class="subtotal">
-                  <td class="col-desc"><strong>Net Cash from Financing Activities</strong></td>
-                  <td class="col-note"></td>
-                  <td class="col-val">{formatCurrency(financials()?.cashFlow?.financingCashFlow)}</td>
-                  <td class="col-val">{formatCurrency(5000000)}</td>
-                </tr>
-                
-                <tr class="total">
-                  <td class="col-desc"><strong>Net increase in cash and cash equivalents</strong></td>
-                  <td class="col-note"></td>
-                  <td class="col-val">{formatCurrency(financials()?.cashFlow?.netChangeInCash)}</td>
-                  <td class="col-val">{formatCurrency(filterYear() === "2025" ? 6500000 : 5000000)}</td>
-                </tr>
-                <tr>
-                  <td class="col-desc">Cash and cash equivalents at 1 January</td>
-                  <td class="col-note"></td>
-                  <td class="col-val">{formatCurrency(financials()?.cashFlow?.cashStart)}</td>
-                  <td class="col-val">$0.00</td>
-                </tr>
-                <tr class="total">
-                  <td class="col-desc"><strong>Cash and cash equivalents at 31 December</strong></td>
-                  <td class="col-note">6</td>
-                  <td class="col-val">{formatCurrency(financials()?.cashFlow?.cashEnd)}</td>
-                  <td class="col-val">{formatCurrency(filterYear() === "2025" ? 6500000 : 5000000)}</td>
-                </tr>
-              </tbody>
-            </table>
+            <div class="kpmg-table-wrapper">
+              <table class="kpmg-table">
+                <thead>
+                  <tr class="table-header-group">
+                    <th class="col-desc">Cash Flow Activities</th>
+                    <th class="col-note">Note</th>
+                    <th class="col-val">{filterYear()}</th>
+                    <th class="col-val">{Number(filterYear()) - 1}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="table-header-group">
+                    <td colspan="4"><strong>Operating Activities</strong></td>
+                  </tr>
+                  <tr>
+                    <td class="col-desc indent-1">Net profit before taxation</td>
+                    <td class="col-note"></td>
+                    <td class="col-val">{formatCurrency(financials()?.cashFlow?.netProfit)}</td>
+                    <td class="col-val">{formatCurrency(filterYear() === "2025" ? 2000000 : 0)}</td>
+                  </tr>
+                  <tr>
+                    <td class="col-desc indent-1">Adjustments for: Depreciation &amp; Amortization</td>
+                    <td class="col-note">9</td>
+                    <td class="col-val">{formatCurrency(financials()?.cashFlow?.depreciation)}</td>
+                    <td class="col-val">$0.00</td>
+                  </tr>
+                  <tr>
+                    <td class="col-desc indent-1">Change in trade and other receivables</td>
+                    <td class="col-note"></td>
+                    <td class="col-val">
+                      {financials()?.cashFlow?.changeInReceivables > 0 ? 
+                       `(${formatCurrency(financials()?.cashFlow?.changeInReceivables)})` : 
+                       formatCurrency(Math.abs(financials()?.cashFlow?.changeInReceivables))}
+                    </td>
+                    <td class="col-val">{formatCurrency(filterYear() === "2025" ? -1000000 : 0)}</td>
+                  </tr>
+                  <tr>
+                    <td class="col-desc indent-1">Change in trade and other payables</td>
+                    <td class="col-note"></td>
+                    <td class="col-val">{formatCurrency(financials()?.cashFlow?.changeInPayables)}</td>
+                    <td class="col-val">$0.00</td>
+                  </tr>
+                  <tr>
+                    <td class="col-desc indent-1">Change in tax payables</td>
+                    <td class="col-note"></td>
+                    <td class="col-val">{formatCurrency(financials()?.cashFlow?.changeInTaxPayable)}</td>
+                    <td class="col-val">{formatCurrency(filterYear() === "2025" ? 500000 : 0)}</td>
+                  </tr>
+                  
+                  <tr class="subtotal">
+                    <td class="col-desc"><strong>Net Cash from Operating Activities</strong></td>
+                    <td class="col-note"></td>
+                    <td class="col-val">{formatCurrency(financials()?.cashFlow?.operatingCashFlow)}</td>
+                    <td class="col-val">{formatCurrency(filterYear() === "2025" ? 1500000 : 0)}</td>
+                  </tr>
+                  
+                  <tr class="table-header-group">
+                    <td colspan="4"><strong>Investing Activities</strong></td>
+                  </tr>
+                  <tr>
+                    <td class="col-desc indent-1">Acquisition of Property, plant &amp; equipment</td>
+                    <td class="col-note">9</td>
+                    <td class="col-val">({formatCurrency(financials()?.cashFlow?.purchaseOfPPE)})</td>
+                    <td class="col-val">$0.00</td>
+                  </tr>
+                  <tr class="subtotal">
+                    <td class="col-desc"><strong>Net Cash used in Investing Activities</strong></td>
+                    <td class="col-note"></td>
+                    <td class="col-val">{formatCurrency(financials()?.cashFlow?.investingCashFlow)}</td>
+                    <td class="col-val">$0.00</td>
+                  </tr>
+                  
+                  <tr class="table-header-group">
+                    <td colspan="4"><strong>Financing Activities</strong></td>
+                  </tr>
+                  <tr>
+                    <td class="col-desc indent-1">Proceeds from Share Capital issue</td>
+                    <td class="col-note">12</td>
+                    <td class="col-val">{formatCurrency(financials()?.cashFlow?.proceedsFromCapital)}</td>
+                    <td class="col-val">{formatCurrency(5000000)}</td>
+                  </tr>
+                  <tr>
+                    <td class="col-desc indent-1">Net Proceeds from loans</td>
+                    <td class="col-note">11</td>
+                    <td class="col-val">{formatCurrency(financials()?.cashFlow?.proceedsFromLoans)}</td>
+                    <td class="col-val">$0.00</td>
+                  </tr>
+                  <tr>
+                    <td class="col-desc indent-1">Dividends paid to shareholders</td>
+                    <td class="col-note"></td>
+                    <td class="col-val">
+                      {financials()?.cashFlow?.dividendsPaid !== 0 ? 
+                       `(${formatCurrency(Math.abs(financials()?.cashFlow?.dividendsPaid))})` : "$0.00"}
+                    </td>
+                    <td class="col-val">$0.00</td>
+                  </tr>
+                  <tr class="subtotal">
+                    <td class="col-desc"><strong>Net Cash from Financing Activities</strong></td>
+                    <td class="col-note"></td>
+                    <td class="col-val">{formatCurrency(financials()?.cashFlow?.financingCashFlow)}</td>
+                    <td class="col-val">{formatCurrency(5000000)}</td>
+                  </tr>
+                  
+                  <tr class="total">
+                    <td class="col-desc"><strong>Net increase in cash and cash equivalents</strong></td>
+                    <td class="col-note"></td>
+                    <td class="col-val">{formatCurrency(financials()?.cashFlow?.netChangeInCash)}</td>
+                    <td class="col-val">{formatCurrency(filterYear() === "2025" ? 6500000 : 5000000)}</td>
+                  </tr>
+                  <tr>
+                    <td class="col-desc">Cash and cash equivalents at 1 January</td>
+                    <td class="col-note"></td>
+                    <td class="col-val">{formatCurrency(financials()?.cashFlow?.cashStart)}</td>
+                    <td class="col-val">$0.00</td>
+                  </tr>
+                  <tr class="total">
+                    <td class="col-desc"><strong>Cash and cash equivalents at 31 December</strong></td>
+                    <td class="col-note">6</td>
+                    <td class="col-val">{formatCurrency(financials()?.cashFlow?.cashEnd)}</td>
+                    <td class="col-val">{formatCurrency(filterYear() === "2025" ? 6500000 : 5000000)}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
 
             <div class="page-break"></div>
 
@@ -1297,28 +1316,30 @@ export default function App() {
                   Revenue comprises subscription billing and professional consulting. Invoices are generated monthly upon service delivery,
                   recognizing revenue over time as the client consumes SaaS service utility.
                 </p>
-                <table class="kpmg-table" style="font-size: 0.9rem; margin-top: 0.5rem;">
-                  <thead>
-                    <tr>
-                      <th style="text-align: left;">Revenue Breakdown</th>
-                      <th style="text-align: right;">{filterYear()}</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>SaaS Subscriptions Billing</td>
-                      <td style="text-align: right;">{formatCurrency(financials()?.incomeStatement?.revenue)}</td>
-                    </tr>
-                    <tr>
-                      <td>Other Services</td>
-                      <td style="text-align: right;">$0.00</td>
-                    </tr>
-                    <tr class="total">
-                      <td><strong>Total Revenue</strong></td>
-                      <td style="text-align: right;">{formatCurrency(financials()?.incomeStatement?.revenue)}</td>
-                    </tr>
-                  </tbody>
-                </table>
+                <div class="kpmg-table-wrapper">
+                  <table class="kpmg-table" style="font-size: 0.9rem; margin-top: 0.5rem;">
+                    <thead>
+                      <tr>
+                        <th style="text-align: left;">Revenue Breakdown</th>
+                        <th style="text-align: right;">{filterYear()}</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>SaaS Subscriptions Billing</td>
+                        <td style="text-align: right;">{formatCurrency(financials()?.incomeStatement?.revenue)}</td>
+                      </tr>
+                      <tr>
+                        <td>Other Services</td>
+                        <td style="text-align: right;">$0.00</td>
+                      </tr>
+                      <tr class="total">
+                        <td><strong>Total Revenue</strong></td>
+                        <td style="text-align: right;">{formatCurrency(financials()?.incomeStatement?.revenue)}</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
               </div>
 
               <div class="note-print-item" id="note-6">
@@ -1335,42 +1356,44 @@ export default function App() {
                   PPE is measured at historical cost less accumulated depreciation. Depreciation is calculated on a straight-line basis
                   over the estimated useful life of the assets (5 years for IT server equipment and office laptops).
                 </p>
-                <table class="kpmg-table" style="font-size: 0.9rem; margin-top: 0.5rem;">
-                  <thead>
-                    <tr>
-                      <th style="text-align: left;">Equipment Movement Schedule</th>
-                      <th style="text-align: right;">Cost</th>
-                      <th style="text-align: right;">Accumulated Depreciation</th>
-                      <th style="text-align: right;">Net Book Value</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>Balance at 1 January {filterYear()}</td>
-                      <td style="text-align: right;">$0.00</td>
-                      <td style="text-align: right;">$0.00</td>
-                      <td style="text-align: right;">$0.00</td>
-                    </tr>
-                    <tr>
-                      <td>Additions during Year</td>
-                      <td style="text-align: right;">{formatCurrency(financials()?.cashFlow?.purchaseOfPPE)}</td>
-                      <td style="text-align: right;">$0.00</td>
-                      <td style="text-align: right;">{formatCurrency(financials()?.cashFlow?.purchaseOfPPE)}</td>
-                    </tr>
-                    <tr>
-                      <td>Depreciation Charge</td>
-                      <td style="text-align: right;">$0.00</td>
-                      <td style="text-align: right;">({formatCurrency(financials()?.cashFlow?.depreciation)})</td>
-                      <td style="text-align: right;">({formatCurrency(financials()?.cashFlow?.depreciation)})</td>
-                    </tr>
-                    <tr class="total">
-                      <td><strong>Balance at 31 December {filterYear()}</strong></td>
-                      <td style="text-align: right;">{formatCurrency(financials()?.cashFlow?.purchaseOfPPE)}</td>
-                      <td style="text-align: right;">({formatCurrency(financials()?.cashFlow?.depreciation)})</td>
-                      <td style="text-align: right;">{formatCurrency(financials()?.balanceSheet?.assets.find(a => a.id === "equipment")?.balance)}</td>
-                    </tr>
-                  </tbody>
-                </table>
+                <div class="kpmg-table-wrapper">
+                  <table class="kpmg-table" style="font-size: 0.9rem; margin-top: 0.5rem;">
+                    <thead>
+                      <tr>
+                        <th style="text-align: left;">Equipment Movement Schedule</th>
+                        <th style="text-align: right;">Cost</th>
+                        <th style="text-align: right;">Accumulated Depreciation</th>
+                        <th style="text-align: right;">Net Book Value</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>Balance at 1 January {filterYear()}</td>
+                        <td style="text-align: right;">$0.00</td>
+                        <td style="text-align: right;">$0.00</td>
+                        <td style="text-align: right;">$0.00</td>
+                      </tr>
+                      <tr>
+                        <td>Additions during Year</td>
+                        <td style="text-align: right;">{formatCurrency(financials()?.cashFlow?.purchaseOfPPE)}</td>
+                        <td style="text-align: right;">$0.00</td>
+                        <td style="text-align: right;">{formatCurrency(financials()?.cashFlow?.purchaseOfPPE)}</td>
+                      </tr>
+                      <tr>
+                        <td>Depreciation Charge</td>
+                        <td style="text-align: right;">$0.00</td>
+                        <td style="text-align: right;">({formatCurrency(financials()?.cashFlow?.depreciation)})</td>
+                        <td style="text-align: right;">({formatCurrency(financials()?.cashFlow?.depreciation)})</td>
+                      </tr>
+                      <tr class="total">
+                        <td><strong>Balance at 31 December {filterYear()}</strong></td>
+                        <td style="text-align: right;">{formatCurrency(financials()?.cashFlow?.purchaseOfPPE)}</td>
+                        <td style="text-align: right;">({formatCurrency(financials()?.cashFlow?.depreciation)})</td>
+                        <td style="text-align: right;">{formatCurrency(financials()?.balanceSheet?.assets.find(a => a.id === "equipment")?.balance)}</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
               </div>
 
               <div class="note-print-item" id="note-12">
@@ -1426,7 +1449,7 @@ export default function App() {
                 <div style="display: flex; flex-direction: column; gap: 0.75rem;">
                   <For each={proposedTx().lines}>
                     {(line, index) => (
-                      <div style="display: flex; gap: 0.75rem; align-items: center;">
+                      <div class="split-row">
                         <select 
                           style="flex-grow: 2;"
                           value={line.account_id}
@@ -1483,6 +1506,26 @@ export default function App() {
           </div>
         </div>
       </Show>
+
+      {/* ==================== MOBILE BOTTOM NAVIGATION ==================== */}
+      <nav class="mobile-bottom-nav no-print">
+        <div class="mobile-nav-item" classList={{ active: activeTab() === "dashboard" }} onClick={() => setActiveTab("dashboard")}>
+          <span class="mobile-nav-icon">📊</span>
+          <span>Dashboard</span>
+        </div>
+        <div class="mobile-nav-item" classList={{ active: activeTab() === "ingestion" }} onClick={() => setActiveTab("ingestion")}>
+          <span class="mobile-nav-icon">📤</span>
+          <span>Ingestion</span>
+        </div>
+        <div class="mobile-nav-item" classList={{ active: activeTab() === "ledger" }} onClick={() => setActiveTab("ledger")}>
+          <span class="mobile-nav-icon">🗂️</span>
+          <span>Ledger</span>
+        </div>
+        <div class="mobile-nav-item" classList={{ active: activeTab() === "kpmg-print" }} onClick={() => setActiveTab("kpmg-print")}>
+          <span class="mobile-nav-icon">📜</span>
+          <span>Report</span>
+        </div>
+      </nav>
     </div>
   );
 }

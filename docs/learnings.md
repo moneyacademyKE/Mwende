@@ -27,3 +27,7 @@
     - Avoid mixing unsupported Tailwind utilities. Instead, declare light-themed layout grids and flex classes in the base CSS.
     - Implement a central "Math Compliance Certificate" that details verification equations ($\text{Assets} = \text{Liabilities} + \text{Equity}$) down to the cent, instantly assuring the expert that the ledger is 100% compliant.
 
+## 5. Mobile Responsiveness Primitives (2026 Standards)
+*   **Breakpoint-Less Fluidity**: Modern layout primitives favor fluid spacing using `clamp()` and container queries to dynamically scale typography and margins relative to the parent context, rather than relying on heavy global media queries.
+*   **Touch-Target Preservation (A11y)**: Multicolumn forms and inline horizontal splits collapse on small screens ($< 576\text{px}$), squishing fields below the $44\text{px} \times 44\text{px}$ minimum tap target. Transitioning splits from a flex row to a stacked grid on small screens preserves interactive accessibility.
+*   **Scroll Containment for Wide Tabular Reports**: Wide multi-year comparative columns in professional financial statements (e.g., KPMG formats) must be wrapped in `overflow-x: auto` scrolling containers. This prevents table overflow from distorting the viewport width and maintains structural integrity.

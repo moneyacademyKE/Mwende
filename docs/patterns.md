@@ -88,3 +88,59 @@ const isCashFlowReconciled = reconciliationError === 0;
   </div>
 </div>
 ```
+
+## 5. Mobile Scroll Containment and Reflow Grid Pattern
+This pattern ensures wide tabular data remains scrollable and interactive inputs stack cleanly to maintain $44\text{px} \times 44\text{px}$ touch target sizes on phone screens ($< 576\text{px}$).
+
+### Responsive CSS Utilities
+```css
+.kpmg-table-wrapper {
+  overflow-x: auto;
+  width: 100%;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 576px) {
+  .split-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    border-bottom: 1px dashed var(--border-hairline);
+    padding-bottom: 1rem;
+    margin-bottom: 0.5rem;
+  }
+  
+  .split-row select {
+    grid-column: span 2;
+    width: 100%;
+  }
+  
+  .split-row input {
+    width: 100% !important;
+  }
+  
+  .split-row button {
+    grid-column: span 2;
+    width: 100%;
+    justify-content: center;
+  }
+}
+```
+
+### Fluid Layout Integration in SolidJS
+```jsx
+<div class="kpmg-table-wrapper">
+  <table class="kpmg-table">
+    <thead>
+      <tr>
+        <th>Particulars</th>
+        <th>FY25</th>
+        <th>FY24</th>
+      </tr>
+    </thead>
+    <tbody>
+      {/* ... data rows ... */}
+    </tbody>
+  </table>
+</div>
+```
